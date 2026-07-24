@@ -1,0 +1,96 @@
+:root {
+  --primary: #2f5bd3;
+  --primary-hover: #244bb5;
+  --success: #28a745;
+  --text-primary: #1f2022;
+  --text-muted: #667085;
+  --border-color: #e2e5e9;
+  --surface-muted: #f8f9fb;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text-primary);
+  background: #ffffff;
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.status-message {
+  text-align: center;
+  margin: 80px 0;
+  font-size: 16px;
+}
+
+.error-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.error-message button,
+.empty-results button,
+.continue-shopping-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.error-message button:hover,
+.empty-results button:hover,
+.continue-shopping-button:hover {
+  background: var(--primary-hover);
+}
+
+.empty-results {
+  text-align: center;
+  padding: 48px 20px;
+  border: 1px dashed var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-muted);
+}
+
+.empty-results p {
+  margin-bottom: 16px;
+  color: var(--text-muted);
+}

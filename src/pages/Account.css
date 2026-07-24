@@ -1,0 +1,96 @@
+.account-page {
+  max-width: 1000px;
+  margin: 60px auto;
+  padding: 0 20px 80px;
+}
+
+.account-card {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 32px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-muted);
+}
+
+.account-card h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.account-subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.account-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.account-field span {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.account-field input {
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 14px;
+}
+
+.account-field input:focus-visible {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(47, 91, 211, 0.15);
+}
+
+.account-submit {
+  height: 44px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.account-submit:hover {
+  background: var(--primary-hover);
+}
+
+.account-back-link {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.account-back-link:hover {
+  color: var(--primary);
+}
+
+@media (max-width: 700px) {
+  .account-page {
+    margin: 40px auto;
+    padding: 0 16px 48px;
+  }
+
+  .account-card {
+    padding: 24px;
+  }
+}

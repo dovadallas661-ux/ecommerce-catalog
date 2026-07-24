@@ -1,0 +1,52 @@
+.info-page {
+  max-width: 1000px;
+  margin: 60px auto;
+  padding: 0 20px 80px;
+}
+
+.info-page-card {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-muted);
+}
+
+.info-page-card h1 {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+.info-page-content {
+  color: var(--text-muted);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.info-page-content p + p {
+  margin-top: 12px;
+}
+
+.info-page-back-link {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.info-page-back-link:hover {
+  color: var(--primary);
+}
+
+@media (max-width: 700px) {
+  .info-page {
+    margin: 40px auto;
+    padding: 0 16px 48px;
+  }
+
+  .info-page-card {
+    padding: 24px;
+  }
+}
