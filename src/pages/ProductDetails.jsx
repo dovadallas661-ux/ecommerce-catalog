@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import PriceDisplay from "../components/PriceDisplay";
 import { getProductById } from "../services/productApi";
 import useCartStore from "../store/cartStore";
 import "./ProductDetails.css";
@@ -107,8 +108,14 @@ function ProductDetails() {
             </div>
           )}
 
-          <p className="product-details-price">
-            ${product.price.toFixed(2)}
+          <PriceDisplay
+            price={product.price}
+            className="product-details-price"
+            size="large"
+          />
+
+          <p className="product-rate-note">
+            Naira amount is an approximate conversion at ₦1,500 per USD.
           </p>
 
           <p className="product-description">{product.description}</p>

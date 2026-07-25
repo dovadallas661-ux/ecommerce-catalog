@@ -10,7 +10,7 @@
 
 .product-card:hover {
   border-color: var(--border-color);
-  box-shadow: 0 8px 24px rgba(31, 32, 34, 0.06);
+  box-shadow: 0 8px 24px var(--shadow-color);
 }
 
 .product-link {
@@ -47,10 +47,8 @@
   overflow: hidden;
 }
 
-.product-price {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text-primary);
+.product-price.price-display {
+  margin-bottom: 12px;
 }
 
 .product-card button {

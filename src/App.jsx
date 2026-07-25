@@ -5,7 +5,9 @@ import Home from "./pages/Home";
 import Cart from "./pages/Cart";
 import Account from "./pages/Account";
 import ProductDetails from "./pages/ProductDetails";
+import Checkout from "./pages/Checkout";
 import InfoPage from "./pages/InfoPage";
+import { WHATSAPP_SUPPORT_URL } from "./constants/support";
 
 function App() {
   return (
@@ -15,6 +17,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
         <Route path="/account" element={<Account />} />
         <Route path="/product/:id" element={<ProductDetails />} />
         <Route
@@ -48,7 +51,17 @@ function App() {
           path="/contact"
           element={
             <InfoPage title="Contact">
-              <p>Have a question? Reach our team at support@shop.example.com.</p>
+              <p>
+                Have a question?{" "}
+                <a
+                  href={WHATSAPP_SUPPORT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp Support
+                </a>
+                .
+              </p>
               <p>We typically respond within one business day.</p>
             </InfoPage>
           }
@@ -85,7 +98,16 @@ function App() {
                 Need help with an order, product, or your account? Our support
                 team is here to assist you.
               </p>
-              <p>Email us at support@shop.example.com or visit the Contact page.</p>
+              <p>
+                <a
+                  href={WHATSAPP_SUPPORT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp Support
+                </a>{" "}
+                or visit the Contact page.
+              </p>
             </InfoPage>
           }
         />

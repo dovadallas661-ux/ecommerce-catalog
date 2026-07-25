@@ -25,12 +25,6 @@ export const FOOTER_CATEGORIES = [
   { slug: "computing", label: "Computing" },
 ];
 
-export const FILTER_CATEGORIES = [
-  { slug: "", label: "All categories" },
-  ...HEADER_CATEGORIES,
-  { slug: "fashion", label: "Fashion" },
-];
-
 export function isComputingProduct(product) {
   if (product.category !== "electronics") {
     return false;

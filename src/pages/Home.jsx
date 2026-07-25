@@ -1,32 +1,22 @@
 import { useEffect, useMemo, useState } from "react";
 import Hero from "../components/Hero";
 import ProductGrid from "../components/ProductGrid";
-import ProductFilters from "../components/ProductFilters";
 import { getProducts } from "../services/productApi";
 import useCatalogStore from "../store/catalogStore";
 import { matchesCategoryFilter } from "../utils/categoryFilters";
 import "./Home.css";
 
-function filterProducts(products, searchQuery, category, minPrice, maxPrice) {
+function filterProducts(products, searchQuery, category) {
   const normalizedSearch = searchQuery.trim().toLowerCase();
 
   return products.filter((product) => {
     const matchesSearch =
       !normalizedSearch ||
-      product.title.toLowerCase().includes(normalizedSearch) ||
-      product.category.toLowerCase().includes(normalizedSearch);
+      product.title.toLowerCase().includes(normalizedSearch);
 
     const matchesCategory = matchesCategoryFilter(product, category);
 
-    const matchesMinPrice =
-      minPrice === "" || product.price >= Number(minPrice);
-
-    const matchesMaxPrice =
-      maxPrice === "" || product.price <= Number(maxPrice);
-
-    return (
-      matchesSearch && matchesCategory && matchesMinPrice && matchesMaxPrice
-    );
+    return matchesSearch && matchesCategory;
   });
 }
 
@@ -37,8 +27,6 @@ function Home() {
 
   const searchQuery = useCatalogStore((state) => state.searchQuery);
   const category = useCatalogStore((state) => state.category);
-  const minPrice = useCatalogStore((state) => state.minPrice);
-  const maxPrice = useCatalogStore((state) => state.maxPrice);
   const resetFilters = useCatalogStore((state) => state.resetFilters);
 
   useEffect(() => {
@@ -67,27 +55,17 @@ function Home() {
   }, [searchQuery, category]);
 
   const filteredProducts = useMemo(
-    () =>
-      filterProducts(
-        products,
-        searchQuery,
-        category,
-        minPrice,
-        maxPrice
-      ),
-    [products, searchQuery, category, minPrice, maxPrice]
+    () => filterProducts(products, searchQuery, category),
+    [products, searchQuery, category]
   );
 
-  const hasActiveFilters =
-    searchQuery || category || minPrice || maxPrice;
+  const hasActiveFilters = Boolean(searchQuery || category);
 
   return (
     <main className="home-page">
       <Hero />
 
       <div id="products" className="catalogue-section">
-        {!loading && !error && <ProductFilters />}
-
         {loading && (
           <p className="status-message" role="status">
             Loading products...

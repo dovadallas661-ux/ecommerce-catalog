@@ -1,0 +1,40 @@
+.price-display {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.price-usd {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.price-naira {
+  font-size: 0.85em;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.price-display--large .price-usd {
+  font-size: 28px;
+}
+
+.price-display--large .price-naira {
+  font-size: 16px;
+}
+
+.price-display--summary .price-usd,
+.price-display--summary .price-naira {
+  text-align: right;
+}
+
+.price-display--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.price-display--inline .price-naira {
+  font-size: 0.9em;
+}

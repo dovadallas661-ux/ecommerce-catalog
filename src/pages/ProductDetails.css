@@ -72,10 +72,15 @@
   font-weight: 500;
 }
 
-.product-details-price {
-  font-size: 28px;
-  font-weight: 700;
+.product-details-price.price-display {
+  margin-bottom: 8px;
+}
+
+.product-rate-note {
+  font-size: 13px;
+  color: var(--text-muted);
   margin-bottom: 20px;
+  line-height: 1.5;
 }
 
 .product-description {

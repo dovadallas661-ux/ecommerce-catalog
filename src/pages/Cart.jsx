@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import PriceDisplay from "../components/PriceDisplay";
 import useCartStore from "../store/cartStore";
 import "./Cart.css";
 
@@ -51,14 +52,13 @@ function Cart() {
                   <h2>{product.title}</h2>
                 </Link>
 
-                <p className="cart-item-price">
-                  ${product.price.toFixed(2)}
-                </p>
+                <PriceDisplay price={product.price} className="cart-item-price" />
 
                 <div className="quantity-controls">
                   <button
                     type="button"
                     onClick={() => decreaseQuantity(product.id)}
+                    disabled={product.quantity <= 1}
                     aria-label={`Decrease quantity of ${product.title}`}
                   >
                     −
@@ -75,9 +75,10 @@ function Cart() {
                   </button>
                 </div>
 
-                <p className="cart-item-subtotal">
-                  Subtotal: ${(product.price * product.quantity).toFixed(2)}
-                </p>
+                <div className="cart-item-subtotal">
+                  <span>Subtotal:</span>
+                  <PriceDisplay price={product.price * product.quantity} />
+                </div>
 
                 <button
                   type="button"
@@ -99,14 +100,28 @@ function Cart() {
             <span>{totalItems}</span>
           </div>
 
-          <div className="summary-row summary-total">
-            <span>Total</span>
-            <span>${totalPrice.toFixed(2)}</span>
+          <div className="summary-row">
+            <span>Subtotal</span>
+            <PriceDisplay price={totalPrice} size="summary" />
           </div>
 
-          <button type="button" className="checkout-button">
+          <div className="summary-row">
+            <span>Shipping</span>
+            <span>Free</span>
+          </div>
+
+          <div className="summary-row summary-total">
+            <span>Total</span>
+            <PriceDisplay price={totalPrice} size="summary" />
+          </div>
+
+          <p className="cart-rate-note">
+            Naira amounts are approximate conversions at ₦1,500 per USD.
+          </p>
+
+          <Link to="/checkout" className="checkout-button">
             Checkout
-          </button>
+          </Link>
 
           <button
             type="button"

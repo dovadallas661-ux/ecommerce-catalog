@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
+import useTheme from "../hooks/useTheme";
 import useCartStore from "../store/cartStore";
 import useCatalogStore from "../store/catalogStore";
 import { HEADER_CATEGORIES } from "../utils/categoryFilters";
 import "./Header.css";
 
 function Header() {
+  const { theme, toggleTheme } = useTheme();
   const cartItemCount = useCartStore((state) => state.getTotalItems());
 
   const searchQuery = useCatalogStore((state) => state.searchQuery);
@@ -52,6 +54,18 @@ function Header() {
         </div>
 
         <div className="header-actions">
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={
+              theme === "light" ? "Switch to dark mode" : "Switch to light mode"
+            }
+            title="Toggle dark mode"
+          >
+            {theme === "light" ? "☀️" : "🌙"}
+          </button>
+
           <Link to="/account" className="header-action">
             <span className="account-icon" aria-hidden="true">
               ♙

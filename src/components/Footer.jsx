@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { WHATSAPP_SUPPORT_URL } from "../constants/support";
 import useCatalogStore from "../store/catalogStore";
 import { FOOTER_CATEGORIES } from "../utils/categoryFilters";
 import "./Footer.css";
@@ -118,9 +119,13 @@ function Footer() {
         <div className="footer-column">
           <h4>Support</h4>
 
-          <Link to="/support">Support</Link>
-          <Link to="/support">Support</Link>
-          <Link to="/support">Support</Link>
+          <a
+            href={WHATSAPP_SUPPORT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp Support
+          </a>
         </div>
 
         <div className="footer-socials">
@@ -135,6 +140,10 @@ function Footer() {
           ))}
         </div>
       </div>
+
+      <p className="footer-copy">
+        © {new Date().getFullYear()} Shop. All rights reserved.
+      </p>
     </footer>
   );
 }

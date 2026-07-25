@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import PriceDisplay from "./PriceDisplay";
 import useCartStore from "../store/cartStore";
 import "./ProductCard.css";
 
@@ -32,7 +33,7 @@ function ProductCard({ product }) {
 
         <h3>{product.title}</h3>
 
-        <p className="product-price">${product.price.toFixed(2)}</p>
+        <PriceDisplay price={product.price} className="product-price" />
       </Link>
 
       <button
